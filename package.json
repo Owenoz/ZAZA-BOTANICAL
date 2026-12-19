@@ -1,0 +1,19 @@
+{
+  "name": "zaza-botanical",
+  "version": "1.0.0",
+  "description": "Premium handcrafted natural soaps from Uganda",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "natural-soaps",
+    "uganda",
+    "botanical",
+    "ecommerce",
+    "handcrafted"
+  ],
+  "author": "ZAZA Botanicals Company Limited",
+  "license": "MIT"
+}
