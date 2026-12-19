@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAZA Botanical — Premium Natural Soaps from Uganda</title>
+    <meta name="description" content="Rediscover the beauty of nature. Premium botanical soaps, thoughtfully crafted in Uganda using carefully selected natural ingredients.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/premium.css">
+    <link rel="stylesheet" href="css/ecommerce.css">
+    
+    <!-- Scripts -->
+    <script src="js/premium.js" defer></script>
+    <script src="js/ecommerce.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav__inner">
+            <a href="#home" class="nav__brand">
+                <div class="nav__logo">
+                    <span class="nav__logo-mark">Z</span>
+                    <div class="nav__logo-text">
+                        <span class="nav__logo-name">ZAZA</span>
+                        <span class="nav__logo-sub">BOTANICAL</span>
+                    </div>
+                </div>
+            </a>
+
+            <div class="nav__menu" id="navMenu">
+                <a href="#home" class="nav__link">Home</a>
+                <a href="#shop" class="nav__link">Shop</a>
+                <a href="#story" class="nav__link">Our Story</a>
+                <a href="#wholesale" class="nav__link">Wholesale</a>
+                <a href="#journal" class="nav__link">Journal</a>
+                <a href="#contact" class="nav__link">Contact</a>
+            </div>
+
+            <div class="nav__actions">
+                <button class="nav__btn" id="searchBtn" aria-label="Search">
+                    <i data-lucide="search"></i>
+                </button>
+                <button class="nav__btn nav__cart-btn" id="cartBtn" aria-label="Cart">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="nav__cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="nav__toggle" id="navToggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search" id="searchOverlay">
+        <button class="search__close" id="closeSearch">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="search__content">
+            <input type="text" class="search__input" placeholder="Search products..." id="searchInput">
+            <div class="search__results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart" id="cartDrawer">
+        <div class="cart__header">
+            <h2 class="cart__title">Shopping Bag</h2>
+            <button class="cart__close" id="closeCart">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="cart__items" id="cartItems">
+            <p class="cart__empty">Your bag is empty</p>
+        </div>
+        <div class="cart__footer">
+            <div class="cart__total">
+                <span>Subtotal</span>
+                <span id="cartTotal">UGX 0</span>
+            </div>
+            <button class="btn btn--primary btn--block" id="checkoutBtn">Checkout</button>
+            <button class="btn btn--ghost btn--block" id="continueShoppingBtn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero__grid">
+            <div class="hero__content">
+                <div class="hero__label">
+                    <span class="hero__label-line"></span>
+                    <span class="hero__label-text">Premium Botanical Soaps</span>
+                </div>
+                <h1 class="hero__title">
+                    Rediscover<br>
+                    <span class="hero__title-highlight">the Beauty</span><br>
+                    of Nature
+                </h1>
+                <p class="hero__text">
+                    Premium botanical soaps, thoughtfully crafted in Uganda using carefully selected natural ingredients.
+                </p>
+                <div class="hero__cta">
+                    <a href="#shop" class="btn btn--primary btn--lg">Shop Collection</a>
+                    <a href="#story" class="btn btn--outline btn--lg">Discover Our Story</a>
+                </div>
+                <div class="hero__meta">
+                    <div class="hero__meta-item">
+                        <span class="hero__meta-label">Made in</span>
+                        <span class="hero__meta-value">Uganda 🇺🇬</span>
+                    </div>
+                    <div class="hero__meta-item">
+                        <span class="hero__meta-label">Ingredients</span>
+                        <span class="hero__meta-value">100% Natural</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__visual">
+                <div class="hero__image hero__image--main">
+                    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&h=1200&fit=crop&q=80&auto=format" alt="ZAZA Botanical Natural Soaps" loading="eager">
+                    <div class="hero__image-badge">
+                        <span>Handcrafted</span>
+                    </div>
+                </div>
+                <div class="hero__image hero__image--accent">
+                    <img src="https://images.unsplash.com/photo-1600428821451-05f3f78c2d51?w=400&h=600&fit=crop&q=80&auto=format" alt="Natural Soap Making" loading="eager">
+                </div>
+                <div class="hero__float hero__float--1">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="40" r="38" stroke="#B78A61" stroke-width="2" stroke-dasharray="4 4"/>
+                    </svg>
+                </div>
+                <div class="hero__float hero__float--2">
+                    <div class="hero__badge">
+                        <span>🌿</span>
+                        <span>Natural</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="hero__scroll" aria-label="Scroll down">
+            <span class="hero__scroll-text">Scroll</span>
+            <span class="hero__scroll-line"></span>
+        </button>
+    </section>
+
+    <!-- Brand Strip -->
+    <section class="strip">
+        <div class="strip__content">
+            <div class="strip__item">
+                <i data-lucide="leaf"></i>
+                <span>100% Natural Ingredients</span>
+            </div>
+            <div class="strip__divider"></div>
+            <div class="strip__item">
+                <i data-lucide="hand"></i>
+                <span>Handcrafted in Small Batches</span>
+            </div>
+            <div class="strip__divider"></div>
+            <div class="strip__item">
+                <i data-lucide="globe"></i>
+                <span>Made in Uganda</span>
+            </div>
+            <div class="strip__divider"></div>
+            <div class="strip__item">
+                <i data-lucide="recycle"></i>
+                <span>Eco-Friendly Packaging</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured" id="shop">
+        <div class="featured__header">
+            <div class="featured__label">Our Collection</div>
+            <h2 class="featured__title">Premium<br>Botanical Soaps</h2>
+            <p class="featured__text">Each soap is a unique blend of nature's finest ingredients, designed to cleanse, nourish, and delight your senses.</p>
+        </div>
+
+        <div class="featured__filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="bestseller">Bestsellers</button>
+            <button class="filter-btn" data-filter="new">New</button>
+        </div>
+
+        <div class="products" id="productsGrid">
+            <!-- Product 1 -->
+            <article class="product product--large" data-category="bestseller" data-id="1">
+                <div class="product__media">
+                    <div class="product__badge">Bestseller</div>
+                    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=700&h=900&fit=crop&q=80&auto=format" alt="Lavender Dreams Natural Soap">
+                    <button class="product__quick" data-id="1">
+                        <i data-lucide="eye"></i>
+                        <span>Quick View</span>
+                    </button>
+                </div>
+                <div class="product__info">
+                    <div class="product__tags">
+                        <span class="product__tag">Relaxation</span>
+                    </div>
+                    <h3 class="product__name">Lavender Dreams</h3>
+                    <p class="product__desc">Calming lavender essential oil with shea butter for ultimate relaxation</p>
+                    <div class="product__meta">
+                        <span class="product__weight">100g</span>
+                        <span class="product__rating">★★★★★ <span>(127)</span></span>
+                    </div>
+                    <div class="product__footer">
+                        <span class="product__price">UGX 15,000</span>
+                        <button class="btn btn--sm btn-add-cart" data-id="1" data-name="Lavender Dreams" data-price="15000" data-image="lavender">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product" data-category="all" data-id="2">
+                <div class="product__media">
+                    <img src="https://images.unsplash.com/photo-1600428821451-05f3f78c2d51?w=600&h=800&fit=crop&q=80&auto=format" alt="Eucalyptus Mint Natural Soap">
+                    <button class="product__quick" data-id="2">
+                        <i data-lucide="eye"></i>
+                        <span>Quick View</span>
+                    </button>
+                </div>
+                <div class="product__info">
+                    <div class="product__tags">
+                        <span class="product__tag">Invigoration</span>
+                    </div>
+                    <h3 class="product__name">Eucalyptus Mint</h3>
+                    <p class="product__desc">Refreshing eucalyptus and peppermint to invigorate your senses</p>
+                    <div class="product__meta">
+                        <span class="product__weight">100g</span>
+                        <span class="product__rating">★★★★★ <span>(93)</span></span>
+                    </div>
+                    <div class="product__footer">
+                        <span class="product__price">UGX 15,000</span>
+                        <button class="btn btn--sm btn-add-cart" data-id="2" data-name="Eucalyptus Mint" data-price="15000" data-image="mint">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product" data-category="new" data-id="3">
+                <div class="product__media">
+                    <div class="product__badge product__badge--new">New</div>
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=800&fit=crop&q=80&auto=format" alt="Rose Garden Natural Soap">
+                    <button class="product__quick" data-id="3">
+                        <i data-lucide="eye"></i>
+                        <span>Quick View</span>
+                    </button>
+                </div>
+                <div class="product__info">
+                    <div class="product__tags">
+                        <span class="product__tag">Radiance</span>
+                    </div>
+                    <h3 class="product__name">Rose Garden</h3>
+                    <p class="product__desc">Luxurious rose petals with French pink clay for radiant skin</p>
+                    <div class="product__meta">
+                        <span class="product__weight">100g</span>
+                        <span class="product__rating">★★★★★ <span>(45)</span></span>
+                    </div>
+                    <div class="product__footer">
+                        <span class="product__price">UGX 18,000</span>
+                        <button class="btn btn--sm btn-add-cart" data-id="3" data-name="Rose Garden" data-price="18000" data-image="rose">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="product" data-category="all" data-id="4">
+                <div class="product__media">
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&h=800&fit=crop&q=80&auto=format" alt="Citrus Sunrise Natural Soap">
+                    <button class="product__quick" data-id="4">
+                        <i data-lucide="eye"></i>
+                        <span>Quick View</span>
+                    </button>
+                </div>
+                <div class="product__info">
+                    <div class="product__tags">
+                        <span class="product__tag">Brightening</span>
+                    </div>
+                    <h3 class="product__name">Citrus Sunrise</h3>
+                    <p class="product__desc">Zesty orange and lemon oils with turmeric for skin brightening</p>
+                    <div class="product__meta">
+                        <span class="product__weight">100g</span>
+                        <span class="product__rating">★★★★☆ <span>(88)</span></span>
+                    </div>
+                    <div class="product__footer">
+                        <span class="product__price">UGX 15,000</span>
+                        <button class="btn btn--sm btn-add-cart" data-id="4" data-name="Citrus Sunrise" data-price="15000" data-image="citrus">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article class="product product--wide" data-category="bestseller" data-id="5">
+                <div class="product__media">
+                    <div class="product__badge">Bestseller</div>
+                    <img src="https://images.unsplash.com/photo-1584305574647-0cc949a6f7ba?w=800&h=600&fit=crop&q=80&auto=format" alt="Activated Charcoal Detox Soap">
+                    <button class="product__quick" data-id="5">
+                        <i data-lucide="eye"></i>
+                        <span>Quick View</span>
+                    </button>
+                </div>
+                <div class="product__info">
+                    <div class="product__tags">
+                        <span class="product__tag">Detoxifying</span>
+                    </div>
+                    <h3 class="product__name">Activated Charcoal</h3>
+                    <p class="product__desc">Detoxifying charcoal with tea tree oil for deep cleansing and purifying pores</p>
+                    <div class="product__meta">
+                        <span class="product__weight">100g</span>
+                        <span class="product__rating">★★★★★ <span>(156)</span></span>
+                    </div>
+                    <div class="product__footer">
+                        <span class="product__price">UGX 16,000</span>
+                        <button class="btn btn--sm btn-add-cart" data-id="5" data-name="Activated Charcoal" data-price="16000" data-image="charcoal">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 6 -->
+            <article class="product" data-category="all" data-id="6">
+                <div class="product__media">
+                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&h=800&fit=crop&q=80&auto=format" alt="Honey & Oats Soothing Soap">
+                    <button class="product__quick" data-id="6">
+                        <i data-lucide="eye"></i>
+                        <span>Quick View</span>
+                    </button>
+                </div>
+                <div class="product__info">
+                    <div class="product__tags">
+                        <span class="product__tag">Soothing</span>
+                    </div>
+                    <h3 class="product__name">Honey & Oats</h3>
+                    <p class="product__desc">Soothing raw honey and colloidal oatmeal for sensitive skin</p>
+                    <div class="product__meta">
+                        <span class="product__weight">100g</span>
+                        <span class="product__rating">★★★★★ <span>(102)</span></span>
+                    </div>
+                    <div class="product__footer">
+                        <span class="product__price">UGX 16,000</span>
+                        <button class="btn btn--sm btn-add-cart" data-id="6" data-name="Honey & Oats" data-price="16000" data-image="honey">Add to Bag</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Story (Asymmetrical) -->
+    <section class="story" id="story">
+        <div class="story__layout">
+            <div class="story__images">
+                <div class="story__image story__image--1">
+                    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&h=800&fit=crop&q=85" alt="ZAZA Botanical Soap Making Process">
+                </div>
+                <div class="story__image story__image--2">
+                    <img src="https://images.unsplash.com/photo-1600428821451-05f3f78c2d51?w=400&h=500&fit=crop&q=85" alt="Handcrafted Natural Soaps">
+                </div>
+            </div>
+            <div class="story__content">
+                <div class="story__label">Our Story</div>
+                <h2 class="story__title">Crafted with Love,<br>Inspired by Nature</h2>
+                <div class="story__text">
+                    <p>At ZAZA Botanical, we believe that skincare should be a pure, natural experience. Our journey began with a simple mission: to create luxurious, handcrafted soaps using only the finest botanical ingredients.</p>
+                    <p>Based in the Masajja Division of Wakiso District, Nusabala Ward, Kibiri, Uganda, we combine traditional craftsmanship with modern quality standards.</p>
+                    <p>Every bar of soap is carefully handcrafted using 100% natural ingredients sourced locally and internationally. We're committed to sustainable practices and creating products that are as kind to the earth as they are to your skin.</p>
+                </div>
+                <div class="story__details">
+                    <div class="story__detail">
+                        <span class="story__detail-label">Location</span>
+                        <span class="story__detail-value">Wakiso District, Uganda</span>
+                    </div>
+                    <div class="story__detail">
+                        <span class="story__detail-label">Contact</span>
+                        <span class="story__detail-value">0730 674 442</span>
+                    </div>
+                    <div class="story__detail">
+                        <span class="story__detail-label">Packaging</span>
+                        <span class="story__detail-value">10 bars × 1 kg per box</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients -->
+    <section class="ingredients">
+        <div class="ingredients__grid">
+            <div class="ingredients__intro">
+                <div class="ingredients__label">Pure Ingredients</div>
+                <h2 class="ingredients__title">Nature's<br>Finest</h2>
+                <p class="ingredients__text">We source the highest quality natural and organic ingredients for our botanical soaps</p>
+            </div>
+            <div class="ingredients__item">
+                <div class="ingredients__image">
+                    <img src="https://images.unsplash.com/photo-1596097639286-ad87cbb34a86?w=400&h=400&fit=crop&q=85" alt="Pure Shea Butter">
+                </div>
+                <h3 class="ingredients__name">Shea Butter</h3>
+                <p class="ingredients__desc">Rich African shea butter for intense hydration</p>
+            </div>
+            <div class="ingredients__item">
+                <div class="ingredients__image">
+                    <img src="https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=400&h=400&fit=crop&q=85" alt="Essential Oils Collection">
+                </div>
+                <h3 class="ingredients__name">Essential Oils</h3>
+                <p class="ingredients__desc">Pure botanical essential oils for aromatherapy</p>
+            </div>
+            <div class="ingredients__item">
+                <div class="ingredients__image">
+                    <img src="https://images.unsplash.com/photo-1505944357670-19b4f4b22b4f?w=400&h=400&fit=crop&q=85" alt="Natural Clay Powders">
+                </div>
+                <h3 class="ingredients__name">Natural Clays</h3>
+                <p class="ingredients__desc">French and Moroccan clays for gentle cleansing</p>
+            </div>
+            <div class="ingredients__item">
+                <div class="ingredients__image">
+                    <img src="https://images.unsplash.com/photo-1587049352846-4a222e784163?w=400&h=400&fit=crop&q=85" alt="Organic Coconut Oil">
+                </div>
+                <h3 class="ingredients__name">Coconut Oil</h3>
+                <p class="ingredients__desc">Organic coconut oil for creamy lather</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wholesale (Dark Section) -->
+    <section class="wholesale" id="wholesale">
+        <div class="wholesale__content">
+            <div class="wholesale__text">
+                <div class="wholesale__label">For Retailers & Businesses</div>
+                <h2 class="wholesale__title">Wholesale<br>Partnership</h2>
+                <p class="wholesale__desc">Are you a retailer, spa owner, or hotel manager? We offer attractive wholesale pricing for bulk orders with consistent quality and reliable supply.</p>
+                <ul class="wholesale__list">
+                    <li>Minimum order: 1 box (10 bars × 1 kg)</li>
+                    <li>Competitive wholesale pricing</li>
+                    <li>Customized packaging available</li>
+                    <li>Reliable supply and fast delivery</li>
+                    <li>Quality guaranteed</li>
+                </ul>
+                <div class="wholesale__actions">
+                    <a href="tel:+256730674442" class="btn btn--outline-light btn--lg">Call: 0730 674 442</a>
+                    <a href="#contact" class="btn btn--ghost-light btn--lg">Request Catalogue</a>
+                </div>
+            </div>
+            <div class="wholesale__image">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=1000&fit=crop&q=85" alt="ZAZA Botanical Wholesale Natural Soaps">
+                <div class="wholesale__badge">
+                    <div class="wholesale__badge-title">Box Details</div>
+                    <div class="wholesale__badge-info">10 bars × 1 kg each</div>
+                    <div class="wholesale__badge-info">Total: 10 kg per box</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="journal">
+        <div class="process__header">
+            <div class="process__label">Our Craft</div>
+            <h2 class="process__title">The Art of<br>Soap Making</h2>
+        </div>
+        <div class="process__steps">
+            <div class="process__step">
+                <div class="process__step-number">01</div>
+                <h3 class="process__step-title">Select & Source</h3>
+                <p class="process__step-text">We carefully source the finest organic oils, botanicals, and essential oils from Uganda and around the world</p>
+            </div>
+            <div class="process__step">
+                <div class="process__step-number">02</div>
+                <h3 class="process__step-title">Blend & Mix</h3>
+                <p class="process__step-text">Each ingredient is precisely measured and blended using traditional cold-process techniques</p>
+            </div>
+            <div class="process__step">
+                <div class="process__step-number">03</div>
+                <h3 class="process__step-title">Cure & Test</h3>
+                <p class="process__step-text">Our soaps cure for 4-6 weeks to achieve the perfect hardness and gentle formula</p>
+            </div>
+            <div class="process__step">
+                <div class="process__step-number">04</div>
+                <h3 class="process__step-title">Package & Deliver</h3>
+                <p class="process__step-text">Hand-packaged in eco-friendly materials, ready to bring joy to your daily ritual</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="testimonials__header">
+            <div class="testimonials__label">Customer Reviews</div>
+            <h2 class="testimonials__title">What Our<br>Customers Say</h2>
+        </div>
+        <div class="testimonials__grid">
+            <div class="testimonial">
+                <div class="testimonial__rating">★★★★★</div>
+                <p class="testimonial__text">"Best natural soap I've ever used. My skin feels amazing and the scent is divine. Proud to support Ugandan manufacturing."</p>
+                <div class="testimonial__author">
+                    <strong>Sarah Namukasa</strong>
+                    <span>Kampala, Uganda</span>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial__rating">★★★★★</div>
+                <p class="testimonial__text">"We order wholesale for our hotel. Guests love these soaps. Quality is consistent and delivery is always on time."</p>
+                <div class="testimonial__author">
+                    <strong>David Okello</strong>
+                    <span>Hotel Manager, Entebbe</span>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial__rating">★★★★★</div>
+                <p class="testimonial__text">"Finally found a soap that doesn't irritate my sensitive skin. The lavender one helps me sleep better too."</p>
+                <div class="testimonial__author">
+                    <strong>Grace Achieng</strong>
+                    <span>Jinja, Uganda</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter__content">
+            <div class="newsletter__text">
+                <h2 class="newsletter__title">Join Our Community</h2>
+                <p class="newsletter__desc">Subscribe to receive exclusive offers, skincare tips, and updates on new products</p>
+            </div>
+            <form class="newsletter__form" id="newsletterForm">
+                <input type="email" class="newsletter__input" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn--primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="contact__layout">
+            <div class="contact__info">
+                <div class="contact__label">Get In Touch</div>
+                <h2 class="contact__title">Contact Us</h2>
+                <p class="contact__text">Have questions about our products? Want to place a wholesale order? We'd love to hear from you.</p>
+                
+                <div class="contact__details">
+                    <div class="contact__detail">
+                        <div class="contact__detail-icon"><i data-lucide="map-pin"></i></div>
+                        <div class="contact__detail-content">
+                            <strong>Factory Address</strong>
+                            <p>Wakiso District, Masajja Division<br>Nusabala Ward, Kibiri, Kampala, Uganda</p>
+                        </div>
+                    </div>
+                    <div class="contact__detail">
+                        <div class="contact__detail-icon"><i data-lucide="phone"></i></div>
+                        <div class="contact__detail-content">
+                            <strong>Phone</strong>
+                            <p><a href="tel:+256730674442">0730 674 442</a></p>
+                        </div>
+                    </div>
+                    <div class="contact__detail">
+                        <div class="contact__detail-icon"><i data-lucide="mail"></i></div>
+                        <div class="contact__detail-content">
+                            <strong>Email</strong>
+                            <p><a href="mailto:info@zazabotanical.ug">info@zazabotanical.ug</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact__social">
+                    <a href="https://www.tiktok.com/@zazabotanicalsltd" target="_blank" class="contact__social-link">TikTok</a>
+                    <a href="#" class="contact__social-link">Instagram</a>
+                    <a href="#" class="contact__social-link">WhatsApp</a>
+                </div>
+            </div>
+
+            <form class="contact__form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" name="phone" placeholder="+256...">
+                </div>
+                <div class="form-group">
+                    <label>Inquiry Type</label>
+                    <select name="inquiry-type" required>
+                        <option value="">Select...</option>
+                        <option value="product">Product Question</option>
+                        <option value="wholesale">Wholesale Order</option>
+                        <option value="retail">Retail Purchase</option>
+                        <option value="partnership">Partnership</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary btn--block">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__main">
+            <div class="footer__brand">
+                <div class="footer__logo">
+                    <span class="footer__logo-main">ZAZA</span>
+                    <span class="footer__logo-sub">BOTANICAL</span>
+                </div>
+                <p class="footer__desc">Premium handcrafted natural soaps, proudly made in Uganda</p>
+                <p class="footer__badge">🇺🇬 Made in Uganda</p>
+            </div>
+            <div class="footer__nav">
+                <div class="footer__col">
+                    <h4 class="footer__title">Shop</h4>
+                    <a href="#shop">All Products</a>
+                    <a href="#shop">Bestsellers</a>
+                    <a href="#shop">New Arrivals</a>
+                    <a href="#wholesale">Wholesale</a>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__title">About</h4>
+                    <a href="#story">Our Story</a>
+                    <a href="#journal">Our Process</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__title">Support</h4>
+                    <a href="#">Shipping</a>
+                    <a href="#">Returns</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 ZAZA Botanicals Company Limited. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <button class="modal__close"><i data-lucide="x"></i></button>
+            <div class="modal__body" id="quickViewContent"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content modal__content--lg">
+            <button class="modal__close"><i data-lucide="x"></i></button>
+            <div class="modal__body">
+                <h2>Checkout</h2>
+                <form id="checkoutForm">
+                    <div class="checkout-section">
+                        <h3>Shipping Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" name="fullname" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" name="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea name="address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>City/District</label>
+                            <input type="text" name="city" required>
+                        </div>
+                    </div>
+                    
+                    <div class="checkout-section">
+                        <h3>Order Summary</h3>
+                        <div id="checkoutSummary"></div>
+                    </div>
+
+                    <div class="checkout-section">
+                        <h3>Payment Method</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="mobile-money" checked>
+                                <span>Mobile Money (MTN/Airtel)</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod">
+                                <span>Cash on Delivery</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="bank">
+                                <span>Bank Transfer</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="checkout-total">
+                        <span>Total</span>
+                        <span id="checkoutTotal">UGX 0</span>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--block">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
