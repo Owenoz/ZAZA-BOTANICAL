@@ -1,0 +1,11 @@
+# Ignore these files/folders during deployment
+.git
+.gitignore
+node_modules
+.DS_Store
+*.md
+!README.md
+.vscode
+.idea
+*.log
+.kombai
