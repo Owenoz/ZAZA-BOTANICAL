@@ -2,502 +2,761 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAZA Botanical — Premium Natural Soaps from Uganda</title>
-<meta name="description" content="Handcrafted natural soap from Wakiso District, Uganda. Premium botanical soaps made with carefully selected natural ingredients.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ZAZA Botanical — Handcrafted Natural Soaps</title>
+<meta name="description" content="Award-winning natural soap from Uganda. Handcrafted with love.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.48.0/font/lucide.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --oat:#F7F0DE; --plum:#3C2036; --rose:#EACBCD; --lav:#C0B0CD;
-  --ink:#2B1526; --rule:rgba(60,32,54,.16);
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  --bg:#0A0A0A;--fg:#FFFFFF;--accent:#C4A77D;--muted:#666;
+  --serif:'Cormorant Garamond',serif;--sans:'Inter',sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--oat);color:var(--plum);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
+html{font-size:16px;scroll-behavior:smooth;overflow-x:hidden}
+@media(max-width:768px){html{font-size:14px}}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--fg);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;position:relative;
+}
+img{max-width:100%;display:block;height:auto}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
 
-/* CURSOR */
-.cursor{position:fixed;width:20px;height:20px;border:2px solid var(--plum);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s ease,opacity .3s ease;opacity:0}
-.cursor.active{opacity:1}
-.cursor.hover{transform:scale(2);background:rgba(60,32,54,.1)}
+/* SMOOTH SCROLL */
+.smooth-scroll{
+  position:fixed;top:0;left:0;width:100%;height:100vh;
+  overflow:hidden;z-index:1;
+}
+.smooth-content{will-change:transform}
 
-/* NAV with Blur */
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:88px;background:rgba(247,240,222,.85);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--rule);transform:translateY(0);transition:transform .4s cubic-bezier(.4,0,.2,1)}
-.nav.hide{transform:translateY(-100%)}
-.nav__in{height:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:baseline;gap:10px;position:relative}
-.brand b{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.14em;position:relative;overflow:hidden}
-.brand b::after{content:attr(data-text);position:absolute;top:0;left:0;width:0;overflow:hidden;color:var(--plum);transition:width .6s cubic-bezier(.4,0,.2,1)}
-.brand:hover b::after{width:100%}
-.brand span{font-size:10px;letter-spacing:.34em;font-weight:600;opacity:.7;animation:fadeIn .6s .2s both}
-.nav__links{display:flex;gap:34px;font-size:13.5px;font-weight:500;letter-spacing:.02em}
-.nav__links a{padding:4px 0;border-bottom:1px solid transparent;position:relative;overflow:hidden}
-.nav__links a::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:var(--plum);transform:translateX(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
-.nav__links a:hover::before{transform:translateX(0)}
-.nav__act{display:flex;align-items:center;gap:8px;font-size:14px}
-.iconbtn{width:40px;height:40px;display:grid;place-items:center;font-size:18px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.iconbtn:hover{transform:scale(1.15) rotate(5deg)}
-.bagbtn{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border:1px solid var(--plum);font-size:13px;font-weight:600;position:relative;overflow:hidden;transition:color .4s}
-.bagbtn::before{content:'';position:absolute;top:0;left:0;width:0;height:100%;background:var(--plum);transition:width .4s cubic-bezier(.4,0,.2,1);z-index:-1}
-.bagbtn:hover{color:var(--oat)}
-.bagbtn:hover::before{width:100%}
-.bagbtn em{font-style:normal;background:var(--plum);color:var(--oat);min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;animation:pulse 2s infinite}
+/* LOADER - Lusion Style */
+.loader{
+  position:fixed;inset:0;background:var(--bg);z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s cubic-bezier(.4,0,.2,1),visibility .6s;
+}
+.loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader__logo{
+  font-family:var(--serif);font-size:clamp(2rem,8vw,4rem);
+  font-weight:300;letter-spacing:.2em;color:var(--accent);
+  opacity:0;animation:fadeInScale 1.2s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes fadeInScale{
+  0%{opacity:0;transform:scale(.95)}
+  100%{opacity:1;transform:scale(1)}
+}
 
-/* HERO with Parallax & Ken Burns */
-.scene{position:relative;height:100vh;background:var(--plum);overflow:hidden;color:var(--oat)}
-.scene__img{position:absolute;inset:0;width:110%;height:110%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform 15s ease-out}
-.scene__img.is-on{opacity:1;transform:scale(1)}
-.scene__overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(60,32,54,.4) 0%,rgba(43,21,38,.6) 100%);pointer-events:none}
-.scene__cap{position:absolute;left:32px;bottom:32px;width:440px;background:rgba(60,32,54,.95);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);padding:32px;box-shadow:0 24px 60px rgba(20,8,18,.45),0 0 0 1px rgba(255,255,255,.1);transform:translateY(20px);opacity:0;animation:slideUp .8s .3s cubic-bezier(.4,0,.2,1) forwards}
-.scene__cap h1{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.01em;background:linear-gradient(135deg,var(--oat) 0%,var(--lav) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.scene__meta{display:flex;gap:16px;align-items:center;margin:14px 0 0;font-size:13px;color:var(--lav)}
-.scene__price{font-size:19px;font-weight:600;color:var(--oat);margin-top:12px;font-variant-numeric:tabular-nums}
-.scene__pair{margin-top:10px;font-size:13.5px;color:rgba(247,240,222,.78);line-height:1.5}
-.scene__btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--oat);color:var(--plum);height:48px;padding:0 22px;font-size:13.5px;font-weight:600;text-decoration:none;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.scene__btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,.3);transform:translate(-50%,-50%);transition:width .6s,height .6s}
-.scene__btn:hover{transform:translateY(-2px)}
-.scene__btn:hover::before{width:300px;height:300px}
-.scene__particles{position:absolute;inset:0;pointer-events:none}
-.particle{position:absolute;width:4px;height:4px;background:rgba(247,240,222,.3);border-radius:50%;animation:float 20s infinite}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1);opacity:.3}25%{transform:translate(100px,-100px) scale(1.5);opacity:.6}50%{transform:translate(-50px,-200px) scale(1);opacity:.3}75%{transform:translate(150px,-50px) scale(2);opacity:.8}}
-
-/* Interactive Selector with Ripple */
-.picker{border-bottom:1px solid var(--rule);background:var(--oat);position:relative}
-.picker::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--plum),var(--lav),var(--plum));transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.4,0,.2,1)}
-.picker.active::before{transform:scaleX(1)}
-.picker__in{display:grid;grid-template-columns:repeat(6,1fr);height:80px}
-.picker button{font-size:13.5px;font-weight:500;color:var(--plum);border-right:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;padding:0 18px;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1)}
-.picker button::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,176,205,.1),rgba(234,203,205,.1));transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
-.picker button:first-child{border-left:1px solid var(--rule)}
-.picker button small{font-size:11px;color:rgba(60,32,54,.55);font-weight:500;transition:color .4s}
-.picker button[aria-selected="true"]{background:var(--plum);color:var(--oat);transform:translateY(-2px);box-shadow:0 4px 12px rgba(60,32,54,.3)}
-.picker button[aria-selected="true"] small{color:var(--lav)}
-.picker button:not([aria-selected="true"]):hover{transform:translateY(-1px)}
-.picker button:not([aria-selected="true"]):hover::before{transform:translateY(0)}
-
-/* Section Reveals */
-.sec{padding:120px 0;position:relative}
-.sec::before{content:'';position:absolute;top:0;left:50%;width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--rule));transform:translateX(-50%)}
-.sec__head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:60px;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
-.sec__head.reveal{opacity:1;transform:translateY(0)}
-h2{font-family:var(--serif);font-weight:500;font-size:68px;line-height:1;letter-spacing:-.015em;background:linear-gradient(135deg,var(--plum) 0%,var(--ink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sec__note{font-size:13px;letter-spacing:.02em;color:rgba(60,32,54,.62);padding-bottom:10px}
-
-/* Product Grid with Stagger */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 28px}
-.card{display:flex;flex-direction:column;opacity:0;transform:translateY(40px) scale(.95);transition:opacity .6s,transform .6s}
-.card.reveal{opacity:1;transform:translateY(0) scale(1)}
-.card__media{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--rose);border-radius:4px;box-shadow:0 4px 20px rgba(60,32,54,.08);transition:box-shadow .4s,transform .4s}
-.card:hover .card__media{box-shadow:0 20px 40px rgba(60,32,54,.15);transform:translateY(-4px)}
-.card__media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.4,0,.2,1),filter .4s}
-.card:hover .card__media img{transform:scale(1.08);filter:brightness(1.05)}
-.card__flag{position:absolute;top:14px;left:14px;background:rgba(247,240,222,.95);backdrop-filter:blur(10px);color:var(--plum);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:2px;box-shadow:0 2px 8px rgba(0,0,0,.1);animation:slideInLeft .5s cubic-bezier(.4,0,.2,1)}
-.card h3{font-family:var(--serif);font-size:30px;font-weight:500;margin-top:18px;line-height:1.15;transition:color .3s}
-.card:hover h3{color:var(--ink)}
-.card__sub{font-size:12.5px;color:rgba(60,32,54,.6);margin-top:4px}
-.card__row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:12px}
-.card__price{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
-.card__rate{font-size:12px;color:rgba(60,32,54,.7);letter-spacing:.04em}
-.card__add{height:44px;padding:0 18px;background:var(--plum);color:var(--oat);font-size:12.5px;font-weight:600;letter-spacing:.02em;border-radius:2px;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.card__add::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .6s}
-.card__add:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(60,32,54,.3)}
-.card__add:hover::before{left:100%}
-
-/* Lather Section with Split Animation */
-.lather{background:linear-gradient(135deg,var(--rose) 0%,rgba(234,203,205,.7) 100%);position:relative;overflow:hidden}
-.lather::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(192,176,205,.3),transparent);border-radius:50%;animation:float 15s infinite}
-.lather__in{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
-.lather img{width:100%;height:520px;object-fit:cover;border-radius:4px;box-shadow:0 20px 60px rgba(60,32,54,.2);transition:transform .6s}
-.lather:hover img{transform:scale(1.02) rotate(-1deg)}
-.lather h2{font-size:60px}
-.lather p{margin-top:22px;font-size:16px;max-width:44ch;color:rgba(43,21,38,.82);line-height:1.8}
-.pairs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:36px;border-top:1px solid rgba(60,32,54,.22)}
-.pairs div{padding:16px 0;border-bottom:1px solid rgba(60,32,54,.22);font-size:13px;transition:background .3s}
-.pairs div:hover{background:rgba(255,255,255,.3)}
-.pairs div:nth-child(odd){padding-right:20px}
-.pairs b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(60,32,54,.55);font-weight:700;margin-bottom:4px}
-
-/* Origin with Parallax */
-.origin__in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative}
-.origin img{width:100%;height:560px;object-fit:cover;border-radius:4px;box-shadow:0 20px 60px rgba(60,32,54,.15)}
-.origin h2{font-size:58px;max-width:14ch}
-.factlist{margin-top:32px;border-top:1px solid var(--rule)}
-.factlist div{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:14px;transition:padding-left .3s,background .3s}
-.factlist div:hover{padding-left:12px;background:rgba(192,176,205,.05)}
-.factlist span:first-child{color:rgba(60,32,54,.6)}
-.factlist span:last-child{font-weight:600;text-align:right}
-
-/* Wholesale with Glow */
-.whole{background:linear-gradient(135deg,var(--plum) 0%,var(--ink) 100%);color:var(--oat);position:relative;overflow:hidden}
-.whole::before{content:'';position:absolute;top:50%;left:-30%;width:800px;height:800px;background:radial-gradient(circle,rgba(192,176,205,.15),transparent);border-radius:50%;animation:glow 10s infinite alternate}
-@keyframes glow{0%{transform:translate(0,0) scale(1)}100%{transform:translate(100px,-50px) scale(1.2)}}
-.whole__in{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;position:relative;z-index:1}
-.whole h2{color:var(--oat);font-size:64px}
-.whole p{margin-top:20px;color:rgba(247,240,222,.74);max-width:46ch;line-height:1.8}
-.spec{margin-top:36px;border-top:1px solid rgba(247,240,222,.24)}
-.spec div{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(247,240,222,.24);font-size:14px;transition:padding-left .3s}
-.spec div:hover{padding-left:12px;background:rgba(255,255,255,.05)}
-.spec span:first-child{color:var(--lav)}
-.whole__act{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.btn-plum{display:inline-flex;align-items:center;height:52px;padding:0 24px;background:var(--oat);color:var(--plum);font-size:13.5px;font-weight:600;text-decoration:none;border-radius:2px;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.btn-plum::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,176,205,.3),rgba(234,203,205,.3));transform:translateX(-100%);transition:transform .4s}
-.btn-plum:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(247,240,222,.3)}
-.btn-plum:hover::before{transform:translateX(0)}
-.btn-ghost{display:inline-flex;align-items:center;height:52px;padding:0 24px;border:1px solid rgba(247,240,222,.45);color:var(--oat);font-size:13.5px;font-weight:600;text-decoration:none;border-radius:2px;position:relative;overflow:hidden;transition:all .3s}
-.btn-ghost::before{content:'';position:absolute;inset:0;background:rgba(247,240,222,.1);transform:scale(0);transition:transform .4s}
-.btn-ghost:hover{border-color:var(--oat)}
-.btn-ghost:hover::before{transform:scale(1)}
-.whole img{width:100%;height:520px;object-fit:cover;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-
-/* Footer with Gradient */
-.foot{background:linear-gradient(135deg,var(--rose) 0%,rgba(234,203,205,.8) 100%);padding:72px 0 40px;position:relative}
-.foot::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--rule),transparent)}
-.foot__in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
-.foot h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(60,32,54,.6);margin-bottom:16px}
-.foot p,.foot a{font-size:14px;line-height:1.8;color:rgba(43,21,38,.85);display:block;transition:transform .3s,color .3s}
-.foot a:hover{color:var(--plum);transform:translateX(4px)}
-.foot__brand b{font-family:var(--serif);font-size:30px;letter-spacing:.14em}
-.foot__bottom{display:flex;justify-content:space-between;margin-top:56px;padding-top:20px;border-top:1px solid rgba(60,32,54,.22);font-size:12px;color:rgba(60,32,54,.62)}
-
-/* Keyframe Animations */
-@keyframes slideUp{to{transform:translateY(0);opacity:1}}
-@keyframes slideInLeft{from{transform:translateX(-20px);opacity:0}to{transform:translateX(0);opacity:1}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-
-/* Scroll Progress Bar */
-.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--plum),var(--lav),var(--rose));z-index:9999;transform-origin:left;transition:transform .1s}
-
-/* Loading Animation */
-.loader{position:fixed;inset:0;background:var(--oat);z-index:10000;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
-.loader.hide{opacity:0;visibility:hidden}
-.loader__spin{width:60px;height:60px;border:3px solid var(--rose);border-top-color:var(--plum);border-radius:50%;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* Responsive */
-@media(max-width:1100px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .lather__in,.origin__in,.whole__in{grid-template-columns:1fr}
-  .picker__in{grid-template-columns:repeat(3,1fr);height:auto}
-  .picker button{height:64px}
-  h2{font-size:48px}
-  .scene__cap{width:calc(100% - 64px)}
-  .nav__links{display:none}
-  .cursor{display:none}
+/* NAV - Minimal & Floating */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,3rem);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+}
+.nav>*{pointer-events:auto}
+.nav.hide{transform:translateY(-120%)}
+.nav__logo{
+  font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.5rem);
+  font-weight:300;letter-spacing:.15em;color:var(--accent);
+  transition:opacity .3s;
+}
+.nav__logo:hover{opacity:.7}
+.nav__menu{
+  display:flex;gap:clamp(1.5rem,3vw,2.5rem);
+  font-size:clamp(.75rem,2vw,.875rem);font-weight:500;
+  letter-spacing:.05em;text-transform:uppercase;
 }
 @media(max-width:768px){
-  .grid{grid-template-columns:1fr}
-  .foot__in{grid-template-columns:1fr}
-  h2{font-size:36px}
-  .scene{height:70vh}
-  .scene__cap{padding:24px;bottom:16px;left:16px;right:16px;width:auto}
-  .scene__cap h1{font-size:32px}
-  .picker__in{grid-template-columns:repeat(2,1fr)}
+  .nav__menu{display:none}
+}
+.nav__menu a{
+  position:relative;overflow:hidden;padding:.25rem 0;
+}
+.nav__menu a::after{
+  content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;
+  background:var(--fg);transform:translateX(-100%);
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+.nav__menu a:hover::after{transform:translateX(0)}
+.nav__cart{
+  width:clamp(2rem,8vw,2.5rem);height:clamp(2rem,8vw,2.5rem);
+  border:1px solid rgba(255,255,255,.2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(.7rem,2vw,.85rem);position:relative;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.nav__cart:hover{
+  transform:scale(1.1);border-color:var(--accent);
+}
+.nav__cart-count{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--accent);color:var(--bg);
+  width:1.2rem;height:1.2rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:600;
+}
+
+/* HERO - Full Immersive */
+.hero{
+  position:relative;width:100%;
+  height:100vh;min-height:600px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero__bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1a1a1a 0%,#0a0a0a 100%);
+}
+.hero__bg::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 50%,rgba(196,167,125,.15),transparent 70%);
+  animation:pulse 8s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:.5}
+  50%{opacity:.8}
+}
+.hero__content{
+  position:relative;z-index:2;text-align:center;
+  padding:0 clamp(1rem,5vw,2rem);
+  max-width:1200px;
+}
+.hero__label{
+  font-size:clamp(.7rem,2vw,.875rem);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;
+  margin-bottom:clamp(1rem,3vw,2rem);
+  opacity:0;animation:fadeInUp .8s .2s cubic-bezier(.4,0,.2,1) forwards;
+}
+.hero__title{
+  font-family:var(--serif);
+  font-size:clamp(3rem,12vw,9rem);line-height:.95;
+  font-weight:300;letter-spacing:-.02em;
+  margin-bottom:clamp(1.5rem,4vw,3rem);
+  opacity:0;animation:fadeInUp 1s .4s cubic-bezier(.4,0,.2,1) forwards;
+}
+.hero__title span{
+  display:block;font-style:italic;color:var(--accent);
+  transform:translateX(clamp(0rem,5vw,3rem));
+}
+.hero__desc{
+  font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.6;
+  color:var(--muted);max-width:600px;margin:0 auto;
+  margin-bottom:clamp(2rem,5vw,3rem);
+  opacity:0;animation:fadeInUp 1s .6s cubic-bezier(.4,0,.2,1) forwards;
+}
+.hero__cta{
+  display:flex;gap:clamp(.75rem,3vw,1rem);
+  justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeInUp 1s .8s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.btn{
+  padding:clamp(.875rem,3vw,1.25rem) clamp(2rem,6vw,3rem);
+  font-size:clamp(.8rem,2vw,.95rem);font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.75rem;
+  position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+  transform-origin:left;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{
+  background:var(--accent);color:var(--bg);
+}
+.btn-primary::before{background:rgba(255,255,255,.2);transform:translateX(-100%)}
+.btn-primary:hover::before{transform:translateX(0)}
+.btn-outline{
+  border:1px solid rgba(255,255,255,.3);color:var(--fg);
+}
+.btn-outline::before{background:rgba(255,255,255,.05);transform:scale(0)}
+.btn-outline:hover::before{transform:scale(1)}
+.hero__scroll{
+  position:absolute;bottom:clamp(2rem,5vw,4rem);
+  left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,10px)}
+}
+.hero__scroll-line{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom,var(--muted),transparent);
+}
+
+/* SELECTOR - Interactive Grid */
+.selector{
+  position:relative;padding:clamp(3rem,8vw,6rem) 0;
+  background:var(--bg);
+}
+.selector__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(clamp(140px,30vw,180px),1fr));
+  gap:clamp(.5rem,2vw,1rem);
+  padding:0 clamp(1rem,4vw,3rem);
+  max-width:1400px;margin:0 auto;
+}
+.selector__item{
+  aspect-ratio:1;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1a1a1a,#111);
+  border:1px solid rgba(255,255,255,.08);
+  cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);
+}
+.selector__item:hover{
+  border-color:var(--accent);transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(196,167,125,.2);
+}
+.selector__item.active{
+  border-color:var(--accent);
+  box-shadow:0 0 30px rgba(196,167,125,.3);
+}
+.selector__item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+}
+.selector__item:hover img{transform:scale(1.05)}
+.selector__label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:clamp(.75rem,3vw,1rem);
+  background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+  display:flex;flex-direction:column;gap:.25rem;
+}
+.selector__name{
+  font-size:clamp(.85rem,2.5vw,1rem);font-weight:600;
+}
+.selector__price{
+  font-size:clamp(.7rem,2vw,.85rem);color:var(--accent);
+  font-weight:500;
+}
+
+/* PRODUCTS - Masonry Grid */
+.products{
+  padding:clamp(4rem,10vw,8rem) clamp(1rem,4vw,3rem);
+  max-width:1400px;margin:0 auto;
+}
+.products__head{
+  text-align:center;margin-bottom:clamp(3rem,8vw,5rem);
+}
+.products__title{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,8vw,5rem);line-height:1;
+  font-weight:300;letter-spacing:-.02em;
+  margin-bottom:clamp(1rem,3vw,1.5rem);
+}
+.products__sub{
+  font-size:clamp(.9rem,2vw,1.1rem);color:var(--muted);
+}
+.products__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(clamp(280px,45vw,350px),1fr));
+  gap:clamp(1.5rem,4vw,2rem);
+}
+@media(max-width:768px){
+  .products__grid{grid-template-columns:1fr}
+}
+.product{
+  position:relative;opacity:0;transform:translateY(40px);
+  transition:opacity .6s,transform .6s;
+}
+.product.reveal{opacity:1;transform:translateY(0)}
+.product__img{
+  position:relative;aspect-ratio:3/4;overflow:hidden;
+  background:#1a1a1a;margin-bottom:clamp(.75rem,3vw,1.25rem);
+}
+.product__img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.4,0,.2,1);
+}
+.product:hover .product__img img{transform:scale(1.08)}
+.product__badge{
+  position:absolute;top:clamp(.75rem,3vw,1rem);
+  left:clamp(.75rem,3vw,1rem);
+  padding:.4rem .8rem;background:var(--accent);color:var(--bg);
+  font-size:clamp(.65rem,2vw,.75rem);font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.product__info{
+  display:flex;flex-direction:column;gap:clamp(.5rem,2vw,.75rem);
+}
+.product__name{
+  font-family:var(--serif);
+  font-size:clamp(1.2rem,4vw,1.75rem);font-weight:500;
+}
+.product__cat{
+  font-size:clamp(.75rem,2vw,.875rem);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em;
+}
+.product__footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:clamp(.5rem,2vw,.75rem);
+}
+.product__price{
+  font-size:clamp(1rem,3vw,1.25rem);font-weight:600;
+  color:var(--accent);
+}
+.product__add{
+  padding:.75rem 1.5rem;background:var(--fg);color:var(--bg);
+  font-size:clamp(.75rem,2vw,.85rem);font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.product__add:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(255,255,255,.3);
+}
+
+/* STORY - Split Layout */
+.story{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:100vh;position:relative;
+}
+@media(max-width:768px){
+  .story{grid-template-columns:1fr}
+}
+.story__img{
+  position:relative;overflow:hidden;background:#1a1a1a;
+}
+.story__img img{
+  width:100%;height:100%;object-fit:cover;
+}
+.story__content{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(2rem,8vw,5rem);
+  background:linear-gradient(135deg,#111,#0a0a0a);
+}
+.story__label{
+  font-size:clamp(.7rem,2vw,.875rem);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;
+  margin-bottom:clamp(1rem,3vw,2rem);
+}
+.story__title{
+  font-family:var(--serif);
+  font-size:clamp(2rem,6vw,4rem);line-height:1.1;
+  font-weight:300;margin-bottom:clamp(1.5rem,4vw,2rem);
+}
+.story__text{
+  font-size:clamp(.95rem,2.5vw,1.1rem);line-height:1.8;
+  color:var(--muted);margin-bottom:clamp(1rem,3vw,1.5rem);
+  max-width:600px;
+}
+.story__details{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:clamp(1.5rem,4vw,2rem);
+  margin-top:clamp(2rem,5vw,3rem);
+  padding-top:clamp(2rem,5vw,3rem);
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.story__detail-label{
+  font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem;
+}
+.story__detail-value{
+  font-size:1.1rem;font-weight:600;
+}
+
+/* WHOLESALE - Full Width CTA */
+.wholesale{
+  padding:clamp(4rem,12vw,8rem) clamp(1rem,4vw,3rem);
+  background:linear-gradient(135deg,var(--accent) 0%,#9d8560 100%);
+  color:var(--bg);text-align:center;position:relative;
+  overflow:hidden;
+}
+.wholesale::before{
+  content:'';position:absolute;top:-50%;right:-20%;
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.2),transparent);
+  animation:float 15s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(-50px,50px)}
+}
+.wholesale__content{
+  position:relative;z-index:1;max-width:800px;margin:0 auto;
+}
+.wholesale__title{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,8vw,5rem);line-height:1.1;
+  font-weight:300;margin-bottom:clamp(1.5rem,4vw,2rem);
+}
+.wholesale__text{
+  font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.7;
+  margin-bottom:clamp(2rem,5vw,3rem);opacity:.9;
+}
+.wholesale__btn{
+  padding:1.25rem 3rem;background:var(--bg);color:var(--fg);
+  font-size:clamp(.9rem,2vw,1rem);font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.wholesale__btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(0,0,0,.4);
+}
+
+/* FOOTER - Minimal */
+.footer{
+  padding:clamp(3rem,8vw,5rem) clamp(1rem,4vw,3rem);
+  background:var(--bg);border-top:1px solid rgba(255,255,255,.1);
+}
+.footer__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:clamp(2rem,5vw,3rem);max-width:1400px;margin:0 auto;
+  margin-bottom:clamp(2rem,5vw,3rem);
+}
+.footer__logo{
+  font-family:var(--serif);
+  font-size:clamp(1.5rem,4vw,2rem);font-weight:300;
+  letter-spacing:.15em;color:var(--accent);
+  margin-bottom:1rem;
+}
+.footer__text{
+  font-size:.95rem;line-height:1.7;color:var(--muted);
+  max-width:300px;
+}
+.footer__title{
+  font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:1rem;font-weight:600;
+}
+.footer__links{
+  display:flex;flex-direction:column;gap:.75rem;
+}
+.footer__links a{
+  font-size:.95rem;color:var(--muted);
+  transition:all .3s;
+}
+.footer__links a:hover{
+  color:var(--fg);transform:translateX(4px);
+}
+.footer__bottom{
+  padding-top:clamp(2rem,5vw,3rem);
+  border-top:1px solid rgba(255,255,255,.1);
+  text-align:center;font-size:.85rem;color:var(--muted);
+}
+
+/* MOBILE OPTIMIZATIONS */
+@media(max-width:768px){
+  .hero{min-height:calc(100vh - 60px)}
+  .hero__title{word-break:break-word}
+  .selector__grid{padding:0 1rem}
+  .story{min-height:auto}
+  .story__img{min-height:50vh}
+}
+
+/* TOUCH OPTIMIZATIONS */
+@media(hover:none){
+  .btn:hover::before,
+  .nav__menu a:hover::after{transform:none}
+  .selector__item:hover{transform:none}
+  .product:hover .product__img img{transform:none}
 }
 </style>
 </head>
 <body>
 
-<!-- Loader -->
 <div class="loader" id="loader">
-  <div class="loader__spin"></div>
+  <div class="loader__logo">ZAZA</div>
 </div>
-
-<!-- Scroll Progress -->
-<div class="progress" id="progress"></div>
-
-<!-- Custom Cursor -->
-<div class="cursor" id="cursor"></div>
 
 <nav class="nav" id="nav">
-<div class="wrap nav__in">
-<a class="brand" href="#"><b data-text="ZAZA">ZAZA</b><span>BOTANICAL</span></a>
-<div class="nav__links">
-<a href="#shop">Shop</a><a href="#story">Our story</a><a href="#wholesale">Wholesale</a><a href="#contact">Contact</a>
-</div>
-<div class="nav__act">
-<button aria-label="Search" class="iconbtn" id="searchBtn"><i class="lucide-search"></i></button>
-<button class="bagbtn" id="cartBtn">Bag <em id="cartCount">0</em></button>
-</div>
-</div>
+  <a href="#" class="nav__logo">ZAZA</a>
+  <div class="nav__menu">
+    <a href="#shop">Shop</a>
+    <a href="#story">Story</a>
+    <a href="#wholesale">Wholesale</a>
+  </div>
+  <button class="nav__cart" id="cart">
+    <span>Bag</span>
+    <span class="nav__cart-count" id="cartCount">0</span>
+  </button>
 </nav>
 
-<section class="scene">
-<div class="scene__particles" id="particles"></div>
-<div class="scene__overlay"></div>
-<img alt="Lavender soap bar with fresh lavender sprigs" class="scene__img is-on" id="sceneA" src="https://images.pexels.com/photos/6930861/pexels-photo-6930861.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80"/>
-<img alt="" class="scene__img" id="sceneB" src=""/>
-<div class="scene__cap">
-<h1 id="capName">Lavender Dreams</h1>
-<div class="scene__meta"><span id="capCat">Relaxation</span><span>100g bar</span></div>
-<div class="scene__price" id="capPrice">UGX 15,000</div>
-<div class="scene__pair" id="capPair">Lavender essential oil, shea butter</div>
-<div class="scene__meta"><span id="capRate">★★★★★ 127 reviews</span></div>
-<a class="scene__btn" href="#shop" id="capBtn">View Lavender Dreams →</a>
-</div>
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__content">
+    <div class="hero__label">Premium Botanical Soaps</div>
+    <h1 class="hero__title">
+      Rediscover<br><span>the Beauty</span><br>of Nature
+    </h1>
+    <p class="hero__desc">
+      Handcrafted natural soaps from Uganda. Made with carefully selected botanical ingredients.
+    </p>
+    <div class="hero__cta">
+      <button class="btn btn-primary" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">
+        Shop Collection →
+      </button>
+      <button class="btn btn-outline" onclick="document.querySelector('#story').scrollIntoView({behavior:'smooth'})">
+        Our Story
+      </button>
+    </div>
+  </div>
+  <div class="hero__scroll" onclick="document.querySelector('.selector').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
 </section>
 
-<div class="picker" id="pickerBar">
-<div class="wrap" style="padding:0">
-<div class="picker__in" id="picker">
-<button aria-selected="true" data-cat="Relaxation" data-img="https://images.pexels.com/photos/6930861/pexels-photo-6930861.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80" data-name="Lavender Dreams" data-pair="Lavender essential oil, shea butter" data-price="UGX 15,000" data-rate="★★★★★ 127 reviews" data-id="1">Lavender Dreams<small>UGX 15,000</small></button>
-<button aria-selected="false" data-cat="Invigoration" data-img="https://images.pexels.com/photos/4889029/pexels-photo-4889029.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80" data-name="Eucalyptus Mint" data-pair="Eucalyptus, peppermint" data-price="UGX 15,000" data-rate="★★★★★ 93 reviews" data-id="2">Eucalyptus Mint<small>UGX 15,000</small></button>
-<button aria-selected="false" data-cat="Radiance" data-img="https://images.pexels.com/photos/10853722/pexels-photo-10853722.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80" data-name="Rose Garden" data-pair="Rose petals, French pink clay" data-price="UGX 18,000" data-rate="★★★★★ 45 reviews" data-id="3">Rose Garden<small>UGX 18,000</small></button>
-<button aria-selected="false" data-cat="Brightening" data-img="https://images.pexels.com/photos/15438416/pexels-photo-15438416.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80" data-name="Citrus Sunrise" data-pair="Orange, lemon, turmeric" data-price="UGX 15,000" data-rate="★★★★☆ 88 reviews" data-id="4">Citrus Sunrise<small>UGX 15,000</small></button>
-<button aria-selected="false" data-cat="Detoxifying" data-img="https://images.pexels.com/photos/7500219/pexels-photo-7500219.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80" data-name="Activated Charcoal" data-pair="Activated charcoal, tea tree" data-price="UGX 16,000" data-rate="★★★★★ 156 reviews" data-id="5">Activated Charcoal<small>UGX 16,000</small></button>
-<button aria-selected="false" data-cat="Soothing" data-img="https://images.pexels.com/photos/15225396/pexels-photo-15225396.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80" data-name="Honey & Oats" data-pair="Raw honey, colloidal oatmeal" data-price="UGX 16,000" data-rate="★★★★★ 102 reviews" data-id="6">Honey & Oats<small>UGX 16,000</small></button>
-</div>
-</div>
-</div>
-
-<section class="sec" id="shop">
-<div class="wrap">
-<div class="sec__head">
-<h2>Botanical soaps</h2>
-<div class="sec__note">Six soaps · 100g bars · UGX 15,000–18,000</div>
-</div>
-<div class="grid" id="productGrid">
-<article class="card">
-<div class="card__media"><img alt="Lavender Dreams soap" src="https://images.pexels.com/photos/6930861/pexels-photo-6930861.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"/><span class="card__flag">Bestseller</span></div>
-<h3>Lavender Dreams</h3>
-<div class="card__sub">Relaxation · 100g bar</div>
-<div class="card__row"><span class="card__price">UGX 15,000</span><span class="card__rate">★★★★★ 127</span></div>
-<div class="card__row"><button class="card__add btn-add-cart" data-id="1" data-name="Lavender Dreams" data-price="15000">Add to bag</button></div>
-</article>
-<article class="card">
-<div class="card__media"><img alt="Eucalyptus Mint soap" src="https://images.pexels.com/photos/4889029/pexels-photo-4889029.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"/></div>
-<h3>Eucalyptus Mint</h3>
-<div class="card__sub">Invigoration · 100g bar</div>
-<div class="card__row"><span class="card__price">UGX 15,000</span><span class="card__rate">★★★★★ 93</span></div>
-<div class="card__row"><button class="card__add btn-add-cart" data-id="2" data-name="Eucalyptus Mint" data-price="15000">Add to bag</button></div>
-</article>
-<article class="card">
-<div class="card__media"><img alt="Rose Garden soap" src="https://images.pexels.com/photos/10853722/pexels-photo-10853722.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"/><span class="card__flag">New</span></div>
-<h3>Rose Garden</h3>
-<div class="card__sub">Radiance · 100g bar</div>
-<div class="card__row"><span class="card__price">UGX 18,000</span><span class="card__rate">★★★★★ 45</span></div>
-<div class="card__row"><button class="card__add btn-add-cart" data-id="3" data-name="Rose Garden" data-price="18000">Add to bag</button></div>
-</article>
-<article class="card">
-<div class="card__media"><img alt="Citrus Sunrise soap" src="https://images.pexels.com/photos/15438416/pexels-photo-15438416.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"/></div>
-<h3>Citrus Sunrise</h3>
-<div class="card__sub">Brightening · 100g bar</div>
-<div class="card__row"><span class="card__price">UGX 15,000</span><span class="card__rate">★★★★☆ 88</span></div>
-<div class="card__row"><button class="card__add btn-add-cart" data-id="4" data-name="Citrus Sunrise" data-price="15000">Add to bag</button></div>
-</article>
-<article class="card">
-<div class="card__media"><img alt="Activated Charcoal soap" src="https://images.pexels.com/photos/7500219/pexels-photo-7500219.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"/><span class="card__flag">Bestseller</span></div>
-<h3>Activated Charcoal</h3>
-<div class="card__sub">Detoxifying · 100g bar</div>
-<div class="card__row"><span class="card__price">UGX 16,000</span><span class="card__rate">★★★★★ 156</span></div>
-<div class="card__row"><button class="card__add btn-add-cart" data-id="5" data-name="Activated Charcoal" data-price="16000">Add to bag</button></div>
-</article>
-<article class="card">
-<div class="card__media"><img alt="Honey & Oats soap" src="https://images.pexels.com/photos/15225396/pexels-photo-15225396.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"/></div>
-<h3>Honey & Oats</h3>
-<div class="card__sub">Soothing · 100g bar</div>
-<div class="card__row"><span class="card__price">UGX 16,000</span><span class="card__rate">★★★★★ 102</span></div>
-<div class="card__row"><button class="card__add btn-add-cart" data-id="6" data-name="Honey & Oats" data-price="16000">Add to bag</button></div>
-</article>
-</div>
-</div>
+<section class="selector" id="shop">
+  <div class="selector__grid">
+    <div class="selector__item active" data-id="1">
+      <img src="https://images.pexels.com/photos/6930861/pexels-photo-6930861.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Lavender Dreams">
+      <div class="selector__label">
+        <div class="selector__name">Lavender Dreams</div>
+        <div class="selector__price">UGX 15,000</div>
+      </div>
+    </div>
+    <div class="selector__item" data-id="2">
+      <img src="https://images.pexels.com/photos/4889029/pexels-photo-4889029.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Eucalyptus Mint">
+      <div class="selector__label">
+        <div class="selector__name">Eucalyptus Mint</div>
+        <div class="selector__price">UGX 15,000</div>
+      </div>
+    </div>
+    <div class="selector__item" data-id="3">
+      <img src="https://images.pexels.com/photos/10853722/pexels-photo-10853722.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Rose Garden">
+      <div class="selector__label">
+        <div class="selector__name">Rose Garden</div>
+        <div class="selector__price">UGX 18,000</div>
+      </div>
+    </div>
+    <div class="selector__item" data-id="4">
+      <img src="https://images.pexels.com/photos/15438416/pexels-photo-15438416.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Citrus Sunrise">
+      <div class="selector__label">
+        <div class="selector__name">Citrus Sunrise</div>
+        <div class="selector__price">UGX 15,000</div>
+      </div>
+    </div>
+    <div class="selector__item" data-id="5">
+      <img src="https://images.pexels.com/photos/7500219/pexels-photo-7500219.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Activated Charcoal">
+      <div class="selector__label">
+        <div class="selector__name">Activated Charcoal</div>
+        <div class="selector__price">UGX 16,000</div>
+      </div>
+    </div>
+    <div class="selector__item" data-id="6">
+      <img src="https://images.pexels.com/photos/15225396/pexels-photo-15225396.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Honey & Oats">
+      <div class="selector__label">
+        <div class="selector__name">Honey & Oats</div>
+        <div class="selector__price">UGX 16,000</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="sec lather" id="story">
-<div class="wrap lather__in">
-<div><img alt="Soap lather close-up" src="https://images.unsplash.com/photo-1578499177313-0416e8f509e6?auto=format&w=1200&q=80&fit=crop"/></div>
-<div>
-<h2>What lathers</h2>
-<p>Cold-process bars made with coconut oil for lather, shea butter for slip, and essential oils for scent. Each bar carries one oil and one botanical.</p>
-<div class="pairs">
-<div><b>Lather</b>Coconut oil</div>
-<div><b>Body</b>African shea butter</div>
-<div><b>Scent</b>Essential oils</div>
-<div><b>Colour</b>French and Moroccan clay</div>
-</div>
-</div>
-</div>
+<section class="products">
+  <div class="products__head">
+    <h2 class="products__title">Our Collection</h2>
+    <p class="products__sub">Six botanical soaps · 100g bars · UGX 15,000–18,000</p>
+  </div>
+  <div class="products__grid">
+    <article class="product">
+      <div class="product__img">
+        <img src="https://images.pexels.com/photos/6930861/pexels-photo-6930861.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Lavender Dreams">
+        <span class="product__badge">Bestseller</span>
+      </div>
+      <div class="product__info">
+        <h3 class="product__name">Lavender Dreams</h3>
+        <p class="product__cat">Relaxation · 100g</p>
+        <div class="product__footer">
+          <span class="product__price">UGX 15,000</span>
+          <button class="product__add btn-add-cart" data-id="1" data-name="Lavender Dreams" data-price="15000">Add</button>
+        </div>
+      </div>
+    </article>
+    <article class="product">
+      <div class="product__img">
+        <img src="https://images.pexels.com/photos/4889029/pexels-photo-4889029.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Eucalyptus Mint">
+      </div>
+      <div class="product__info">
+        <h3 class="product__name">Eucalyptus Mint</h3>
+        <p class="product__cat">Invigoration · 100g</p>
+        <div class="product__footer">
+          <span class="product__price">UGX 15,000</span>
+          <button class="product__add btn-add-cart" data-id="2" data-name="Eucalyptus Mint" data-price="15000">Add</button>
+        </div>
+      </div>
+    </article>
+    <article class="product">
+      <div class="product__img">
+        <img src="https://images.pexels.com/photos/10853722/pexels-photo-10853722.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Rose Garden">
+        <span class="product__badge">New</span>
+      </div>
+      <div class="product__info">
+        <h3 class="product__name">Rose Garden</h3>
+        <p class="product__cat">Radiance · 100g</p>
+        <div class="product__footer">
+          <span class="product__price">UGX 18,000</span>
+          <button class="product__add btn-add-cart" data-id="3" data-name="Rose Garden" data-price="18000">Add</button>
+        </div>
+      </div>
+    </article>
+    <article class="product">
+      <div class="product__img">
+        <img src="https://images.pexels.com/photos/15438416/pexels-photo-15438416.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Citrus Sunrise">
+      </div>
+      <div class="product__info">
+        <h3 class="product__name">Citrus Sunrise</h3>
+        <p class="product__cat">Brightening · 100g</p>
+        <div class="product__footer">
+          <span class="product__price">UGX 15,000</span>
+          <button class="product__add btn-add-cart" data-id="4" data-name="Citrus Sunrise" data-price="15000">Add</button>
+        </div>
+      </div>
+    </article>
+    <article class="product">
+      <div class="product__img">
+        <img src="https://images.pexels.com/photos/7500219/pexels-photo-7500219.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Activated Charcoal">
+        <span class="product__badge">Bestseller</span>
+      </div>
+      <div class="product__info">
+        <h3 class="product__name">Activated Charcoal</h3>
+        <p class="product__cat">Detoxifying · 100g</p>
+        <div class="product__footer">
+          <span class="product__price">UGX 16,000</span>
+          <button class="product__add btn-add-cart" data-id="5" data-name="Activated Charcoal" data-price="16000">Add</button>
+        </div>
+      </div>
+    </article>
+    <article class="product">
+      <div class="product__img">
+        <img src="https://images.pexels.com/photos/15225396/pexels-photo-15225396.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Honey & Oats">
+      </div>
+      <div class="product__info">
+        <h3 class="product__name">Honey & Oats</h3>
+        <p class="product__cat">Soothing · 100g</p>
+        <div class="product__footer">
+          <span class="product__price">UGX 16,000</span>
+          <button class="product__add btn-add-cart" data-id="6" data-name="Honey & Oats" data-price="16000">Add</button>
+        </div>
+      </div>
+    </article>
+  </div>
 </section>
 
-<section class="sec">
-<div class="wrap origin__in">
-<div><img alt="Handmade soap bars curing" src="https://images.unsplash.com/photo-1712330134081-5453b3eb95b6?auto=format&w=1200&q=80&fit=crop"/></div>
-<div>
-<h2>Wakiso District, Uganda</h2>
-<p style="margin-top:20px;max-width:46ch;color:rgba(43,21,38,.82)">Made in Masajja Division, Nusabala Ward, Kibiri. Cold-process, cut by hand, cured 4–6 weeks before it is boxed.</p>
-<div class="factlist">
-<div><span>Method</span><span>Cold process</span></div>
-<div><span>Cure</span><span>4–6 weeks</span></div>
-<div><span>Retail bar</span><span>100g</span></div>
-<div><span>Wholesale box</span><span>10 bars × 1 kg</span></div>
-</div>
-</div>
-</div>
+<section class="story" id="story">
+  <div class="story__img">
+    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&w=1200&q=80&fit=crop" alt="Soap Making">
+  </div>
+  <div class="story__content">
+    <div class="story__label">Our Story</div>
+    <h2 class="story__title">Crafted with Love, Inspired by Nature</h2>
+    <p class="story__text">
+      At ZAZA Botanical, we believe skincare should be a pure, natural experience. Based in Wakiso District, Uganda, we combine traditional craftsmanship with modern quality standards.
+    </p>
+    <p class="story__text">
+      Every bar is carefully handcrafted using 100% natural ingredients sourced locally and internationally. We're committed to sustainable practices and creating products that are kind to the earth.
+    </p>
+    <div class="story__details">
+      <div>
+        <div class="story__detail-label">Location</div>
+        <div class="story__detail-value">Uganda 🇺🇬</div>
+      </div>
+      <div>
+        <div class="story__detail-label">Method</div>
+        <div class="story__detail-value">Cold Process</div>
+      </div>
+      <div>
+        <div class="story__detail-label">Ingredients</div>
+        <div class="story__detail-value">100% Natural</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="sec whole" id="wholesale">
-<div class="wrap whole__in">
-<div>
-<h2>Wholesale box</h2>
-<p>For retailers, spas and hotels. Minimum order is one box, packed ten bars to the box.</p>
-<div class="spec">
-<div><span>Bars per box</span><span>10</span></div>
-<div><span>Weight per bar</span><span>1 kg</span></div>
-<div><span>Box total</span><span>10 kg</span></div>
-<div><span>Packaging</span><span>Customised on request</span></div>
-</div>
-<div class="whole__act">
-<a class="btn-plum" href="tel:+256730674442">Call 0730 674 442</a>
-<a class="btn-ghost" href="#contact">Request wholesale catalogue</a>
-</div>
-</div>
-<div><img alt="Handmade soap bars stacked" src="https://images.pexels.com/photos/7500299/pexels-photo-7500299.jpeg?auto=compress&cs=tinysrgb&w=900&q=80"/></div>
-</div>
+<section class="wholesale" id="wholesale">
+  <div class="wholesale__content">
+    <h2 class="wholesale__title">Wholesale Partnership</h2>
+    <p class="wholesale__text">
+      Are you a retailer, spa, or hotel? We offer attractive wholesale pricing for bulk orders with consistent quality and reliable supply. Minimum order: 1 box (10 bars × 1 kg).
+    </p>
+    <a href="tel:+256730674442" class="btn wholesale__btn">Call 0730 674 442</a>
+  </div>
 </section>
 
-<footer class="foot" id="contact">
-<div class="wrap foot__in">
-<div class="foot__brand">
-<b>ZAZA</b>
-<p style="margin-top:16px;max-width:34ch">Handcrafted natural soap from Wakiso District, Uganda.</p>
-</div>
-<div>
-<h4>Contact</h4>
-<a href="tel:+256730674442">0730 674 442</a>
-<a href="mailto:info@zazabotanical.ug">info@zazabotanical.ug</a>
-<p style="margin-top:8px;max-width:26ch">Masajja Division, Nusabala Ward, Kibiri</p>
-</div>
-<div>
-<h4>Shop</h4>
-<a href="#shop">All soaps</a>
-<a href="#shop">Bestsellers</a>
-<a href="#shop">New</a>
-<a href="#wholesale">Wholesale</a>
-</div>
-</div>
-<div class="wrap foot__bottom"><span>© 2026 ZAZA Botanicals Company Limited</span><span>Prices in UGX</span></div>
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <div class="footer__logo">ZAZA</div>
+      <p class="footer__text">Handcrafted natural soap from Wakiso District, Uganda.</p>
+    </div>
+    <div>
+      <h4 class="footer__title">Contact</h4>
+      <div class="footer__links">
+        <a href="tel:+256730674442">0730 674 442</a>
+        <a href="mailto:info@zazabotanical.ug">info@zazabotanical.ug</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer__title">Shop</h4>
+      <div class="footer__links">
+        <a href="#shop">All Soaps</a>
+        <a href="#shop">Bestsellers</a>
+        <a href="#wholesale">Wholesale</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p>© 2026 ZAZA Botanicals Company Limited · Uganda</p>
+  </div>
 </footer>
 
 <script src="js/ecommerce.js"></script>
 <script>
 // LOADER
-window.addEventListener('load',()=>{
-  setTimeout(()=>document.getElementById('loader').classList.add('hide'),800);
-});
+setTimeout(()=>document.getElementById('loader').classList.add('hide'),1500);
 
-// SCROLL PROGRESS
-const progress=document.getElementById('progress');
-window.addEventListener('scroll',()=>{
-  const h=document.documentElement.scrollHeight-window.innerHeight;
-  const p=(window.scrollY/h)*100;
-  progress.style.transform=`scaleX(${p/100})`;
-});
-
-// CUSTOM CURSOR
-const cursor=document.getElementById('cursor');
-let mouseX=0,mouseY=0,cursorX=0,cursorY=0;
-document.addEventListener('mousemove',e=>{
-  mouseX=e.clientX;mouseY=e.clientY;
-  cursor.classList.add('active');
-});
-document.addEventListener('mouseleave',()=>cursor.classList.remove('active'));
-function animCursor(){
-  cursorX+=(mouseX-cursorX)*.15;
-  cursorY+=(mouseY-cursorY)*.15;
-  cursor.style.transform=`translate(${cursorX-10}px,${cursorY-10}px)`;
-  requestAnimationFrame(animCursor);
-}
-animCursor();
-document.querySelectorAll('a,button,.card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
-  el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
-});
-
-// HIDE NAV ON SCROLL
+// NAV HIDE/SHOW
 let lastScroll=0;
-const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>{
   const curr=window.scrollY;
-  if(curr>lastScroll&&curr>100)nav.classList.add('hide');
-  else nav.classList.remove('hide');
+  document.getElementById('nav').classList.toggle('hide',curr>lastScroll&&curr>100);
   lastScroll=curr;
-});
+},{passive:true});
 
-// PARTICLES
-const particlesEl=document.getElementById('particles');
-for(let i=0;i<15;i++){
-  const p=document.createElement('div');
-  p.className='particle';
-  p.style.left=Math.random()*100+'%';
-  p.style.top=Math.random()*100+'%';
-  p.style.animationDelay=Math.random()*20+'s';
-  particlesEl.appendChild(p);
-}
-
-// SCENE SWITCHING
-const picker=document.getElementById('picker');
-const pickerBar=document.getElementById('pickerBar');
-const a=document.getElementById('sceneA'),b=document.getElementById('sceneB');
-const capName=document.getElementById('capName'),capCat=document.getElementById('capCat'),
-      capPrice=document.getElementById('capPrice'),capPair=document.getElementById('capPair'),
-      capRate=document.getElementById('capRate'),capBtn=document.getElementById('capBtn');
-let top=a,bottom=b,busy=false;
-
-picker.addEventListener('click',e=>{
-  const btn=e.target.closest('button');
-  if(!btn||btn.getAttribute('aria-selected')==='true'||busy)return;
-  
-  busy=true;
-  pickerBar.classList.add('active');
-  setTimeout(()=>pickerBar.classList.remove('active'),1000);
-  
-  [...picker.children].forEach(x=>x.setAttribute('aria-selected','false'));
-  btn.setAttribute('aria-selected','true');
-  
-  bottom.src=btn.dataset.img;
-  const done=()=>{
-    bottom.style.opacity='1';
-    setTimeout(()=>{const t=top;top=bottom;bottom=t;busy=false;},800);
-  };
-  
-  if(bottom.complete)done();else bottom.onload=done;
-  top.style.opacity='0';
-  
-  capName.textContent=btn.dataset.name;
-  capCat.textContent=btn.dataset.cat;
-  capPrice.textContent=btn.dataset.price;
-  capPair.textContent=btn.dataset.pair;
-  capRate.textContent=btn.dataset.rate;
-  capBtn.textContent='View '+btn.dataset.name+' →';
+// SELECTOR INTERACTION
+document.querySelectorAll('.selector__item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.querySelectorAll('.selector__item').forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+  });
 });
 
 // INTERSECTION OBSERVER
 const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
+  entries.forEach((e,i)=>{
     if(e.isIntersecting){
-      e.target.classList.add('reveal');
+      setTimeout(()=>e.target.classList.add('reveal'),i*100);
       obs.unobserve(e.target);
     }
   });
 },{threshold:.15});
+document.querySelectorAll('.product').forEach(el=>obs.observe(el));
 
-document.querySelectorAll('.sec__head,.card').forEach(el=>{
-  obs.observe(el);
-  if(el.classList.contains('card')){
-    const delay=Array.from(el.parentElement.children).indexOf(el)*.1;
-    el.style.transitionDelay=delay+'s';
-  }
+// SMOOTH SCROLL POLYFILL FOR iOS
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click',e=>{
+    e.preventDefault();
+    const target=document.querySelector(anchor.getAttribute('href'));
+    if(target){
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
 });
-
-// Initialize Lucide
-if(typeof lucide!=='undefined')lucide.createIcons();
 </script>
 
 </body>
